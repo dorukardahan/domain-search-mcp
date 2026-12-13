@@ -220,7 +220,7 @@ export class NamecheapAdapter extends RegistrarAdapter {
     if (!parseResult.success) {
       logger.warn('Namecheap API response validation failed', {
         domain,
-        errors: parseResult.error.errors,
+        errors: parseResult.error.issues,
       });
       throw new RegistrarApiError(
         this.name,
