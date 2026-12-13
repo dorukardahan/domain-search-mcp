@@ -125,7 +125,7 @@ const expiringRoute: FastifyPluginAsync = async (fastify) => {
     if (!parseResult.success) {
       return reply.status(400).send({
         error: 'Validation error',
-        details: parseResult.error.errors,
+        details: parseResult.error.issues,
       });
     }
 
@@ -246,7 +246,7 @@ const expiringRoute: FastifyPluginAsync = async (fastify) => {
 
     const parseResult = ExpiringQuerySchema.safeParse(request.query);
     if (!parseResult.success) {
-      return reply.status(400).send({ error: 'Validation error', details: parseResult.error.errors });
+      return reply.status(400).send({ error: 'Validation error', details: parseResult.error.issues });
     }
 
     const { tlds, limit, offset, keywords } = parseResult.data;

@@ -27,7 +27,7 @@ import { checkWhois } from './whois.js';
  */
 const VCardPropertySchema = z.tuple([
   z.string(),           // property name (e.g., "fn")
-  z.record(z.unknown()), // parameters (usually empty {})
+  z.record(z.string(), z.unknown()), // parameters (usually empty {})
   z.string(),           // type (e.g., "text")
   z.union([z.string(), z.array(z.string())]), // value
 ]).or(z.array(z.unknown())); // Allow flexible arrays for compatibility
@@ -275,7 +275,7 @@ function parseRdapResponse(data: unknown): RdapParsedData {
   const parseResult = RdapDomainResponseSchema.safeParse(data);
   if (!parseResult.success) {
     logger.debug('RDAP response validation failed', {
-      errors: parseResult.error.errors.slice(0, 3), // Limit logged errors
+      errors: parseResult.error.issues.slice(0, 3), // Limit logged errors
     });
     // Still try to extract basic info even if validation fails
     const record = data as Record<string, unknown>;

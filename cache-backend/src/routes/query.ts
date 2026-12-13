@@ -49,7 +49,7 @@ const queryRoute: FastifyPluginAsync = async (fastify) => {
     if (!parseResult.success) {
       return reply.status(400).send({
         error: 'Validation error',
-        details: parseResult.error.errors,
+        details: parseResult.error.issues,
       });
     }
 
